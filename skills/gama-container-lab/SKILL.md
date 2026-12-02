@@ -12,9 +12,9 @@ the paid instances we already have, reached through the same fleet the agents us
 
 | Node | Where | Docker | KVM / k3s |
 |---|---|---|---|
-| `crusoe-smoke` | Crusoe Brev, L40S | 27.3.1 | no |
-| `crusoe-cpu1` | Crusoe Brev, CPU | 29.9.3 | no |
-| `gama-lab-fra` | Vultr, Frankfurt | 29.9.3 | no |
+| `gpu-node-a` | GPU host, L40S | 27.3.1 | no |
+| `cpu-node-a` | CPU host | 29.9.3 | no |
+| `lab-node-eu` | Vultr, EU | 29.9.3 | no |
 
 `gama-lab-fra` was running the competition stack (`plebench-serve`, `plebench-egress`,
 `data-hall-device-takeoff`) when this was written — that is what a "lab" looks like now: a real
@@ -24,7 +24,7 @@ Docker host per job, not one shared VM.
 
 ```bash
 # list what is running on a host
-gama hc shell gama-lab-fra "docker ps --format '{{.Names}}'"
+gama hc shell lab-node-eu "docker ps --format '{{.Names}}'"
 
 # one container, removed afterwards; no host network, no privileged
 gama hc shell crusoe-cpu1 "docker run --rm --network none --cap-drop ALL \
@@ -40,7 +40,7 @@ write `compose.yml` *first*; a file exported from `docker inspect` is a record, 
 
 ## Firecracker works on `crusoe-cpu1` (verified 2026-11-26)
 
-`crusoe-cpu1` **does** expose `/dev/kvm` (8 vCPU, 31 GB RAM) and already had the pieces:
+`cpu-node-a` **does** expose `/dev/kvm` and already had the pieces:
 `/opt/fc/release-v1.17.0-x86_64/firecracker-v1.17.0-x86_64` and `/opt/fc/vmlinux.bin`.
 
 The missing part was a guest image. It is now built there and reproducible:
