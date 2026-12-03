@@ -47,3 +47,13 @@ cp -r gamai-skills/skills/* .claude/skills/          # Claude Code, per project
 - They assume the host has the tools they name (`bwrap`/`srt`, CDP-capable Chrome, a Linux desktop).
   Where a skill needs configuration it says so instead of shipping a default address.
 - MIT, everything authored here.
+
+## Checking this repository
+
+```bash
+python3 tools/check_skills.py      # 10 skills, 0 invalid
+```
+
+The checker parses the same frontmatter the harness does: `name` must match the folder, `description` must be
+one line of 20-1024 characters, the body needs a `# ` heading. A skill that ships with broken frontmatter is a
+skill an agent cannot load, which is why it is a test and not a habit.
