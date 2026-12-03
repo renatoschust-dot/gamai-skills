@@ -29,7 +29,7 @@ cp -r gamai-skills/skills/* .claude/skills/          # Claude Code, per project
 | `gama-sec-harness` | Autonomni security harness (Anthropic defending-code-reference-harness) - threat-model -> recon -> vuln-scan -> triage -> patch sa execut… |
 | `gama-self-organize` | SELF-ORGANIZING SYSTEM — Automatically organizes work, prioritizes tasks, manages time, optimizes workflows. The conductor of the orchestra. |
 | `gama-superbrowser` | Jedinstveni GAMA browser/devtools tool preko CDP (Chrome/Edge). Koristi ga kad treba otvoriti sajt, pročitati stranicu, KLIKNUTI element,… |
-| `gama-teleport` | META-SKILL teleporta — "morph" skill za BRZO kreiranje novih GAMA skillova. Koristi D:\ai\gama_skill_gen.py (scan/search/make) + skill-ex… |
+| `gama-teleport` | META-SKILL teleporta — "morph" skill za BRZO kreiranje novih GAMA skillova. Koristi `gama_skill_gen.py` (scan/search/make) + skill-ex… |
 
 ## Start here
 
